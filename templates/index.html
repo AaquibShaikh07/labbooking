@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+{% block title %}Smart Lab Resource & Slot Booking System{% endblock %}
+{% block content %}
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-glass py-3">
+  <div class="container">
+    <a class="navbar-brand" href="{{ url_for('index') }}"><i class="fa-solid fa-flask me-2 gradient-text"></i>SmartLab</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="#why">Why Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item"><div id="themeToggle" class="theme-toggle"><i class="fa-solid fa-moon"></i></div></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('login') }}">Login</a></li>
+        <li class="nav-item"><a class="btn-gradient" href="{{ url_for('register_student') }}">Register</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="floating-shape" style="width:160px;height:160px;background:var(--primary);top:15%;left:8%;"></div>
+  <div class="floating-shape" style="width:120px;height:120px;background:var(--accent);bottom:15%;left:20%;animation-delay:2s;"></div>
+  <div class="floating-shape" style="width:200px;height:200px;background:var(--primary-2);top:30%;right:10%;animation-delay:1s;"></div>
+
+  <div class="container position-relative" style="z-index:2;">
+    <div class="row align-items-center">
+      <div class="col-lg-7" data-aos="fade-right">
+        <span class="badge rounded-pill px-3 py-2 mb-3 glass" style="color:var(--primary);">🚀 Next-Gen Lab Management</span>
+        <h1 class="display-4 fw-bold mb-3">Smart Lab Resource &amp; <span class="gradient-text">Slot Booking</span> System</h1>
+        <p class="lead text-secondary mb-4">Book lab resources, manage slots, and track usage — all in one beautifully designed, real-time platform built for students and administrators.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="{{ url_for('register_student') }}" class="btn-gradient"><i class="fa-solid fa-user-graduate me-2"></i>Get Started as Student</a>
+          <a href="{{ url_for('login') }}" class="btn-outline-gradient"><i class="fa-solid fa-right-to-bracket me-2"></i>Login</a>
+        </div>
+      </div>
+      <div class="col-lg-5 mt-5 mt-lg-0" data-aos="fade-left">
+        <div class="glass p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0">Live Availability</h5>
+            <span class="badge bg-success">Updated now</span>
+          </div>
+          <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+            <span><span class="status-dot green"></span>3D Printer</span><small class="text-muted">Available</small>
+          </div>
+          <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+            <span><span class="status-dot yellow"></span>NAO Robot</span><small class="text-muted">Limited</small>
+          </div>
+          <div class="d-flex justify-content-between align-items-center py-2">
+            <span><span class="status-dot red"></span>Laser Printer</span><small class="text-muted">Unavailable</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats" class="py-5" style="background:linear-gradient(135deg,var(--primary),var(--primary-2));">
+  <div class="container">
+    <div class="row text-center text-white">
+      <div class="col-6 col-md-3" data-aos="zoom-in">
+        <div class="stat-counter" data-target="{{ total_students }}">0</div>
+        <p>Registered Students</p>
+      </div>
+      <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="100">
+        <div class="stat-counter" data-target="{{ total_resources }}">0</div>
+        <p>Lab Resources</p>
+      </div>
+      <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="200">
+        <div class="stat-counter" data-target="{{ total_bookings }}">0</div>
+        <p>Total Bookings</p>
+      </div>
+      <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="300">
+        <div class="stat-counter" data-target="99">0</div>
+        <p>% Uptime</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-5 mt-5">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6" data-aos="fade-right">
+        <h2 class="fw-bold mb-3">About <span class="gradient-text">SmartLab</span></h2>
+        <p class="text-secondary">SmartLab is a complete digital ecosystem that lets students discover, reserve, and manage lab resources in real time, while giving administrators powerful tools to oversee equipment, approve bookings, and generate insightful reports.</p>
+        <ul class="list-unstyled mt-4">
+          <li class="mb-2"><i class="fa-solid fa-circle-check text-success me-2"></i>Real-time resource availability</li>
+          <li class="mb-2"><i class="fa-solid fa-circle-check text-success me-2"></i>Conflict-free slot booking engine</li>
+          <li class="mb-2"><i class="fa-solid fa-circle-check text-success me-2"></i>Role-based dashboards for students &amp; admins</li>
+        </ul>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="glass p-4 text-center">
+          <i class="fa-solid fa-flask-vial" style="font-size:90px;" class="gradient-text"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="py-5 mt-5">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <h2 class="fw-bold">Powerful <span class="gradient-text">Features</span></h2>
+      <p class="text-secondary">Everything you need to run a modern lab, in one platform.</p>
+    </div>
+    <div class="row g-4">
+      {% set features = [
+        ("fa-calendar-check","Smart Slot Booking","Book, cancel, or reschedule resource slots in seconds."),
+        ("fa-boxes-stacked","Resource Management","Track inventory, categories, and live status."),
+        ("fa-bell","Real-Time Notifications","Stay updated on approvals, reminders, and announcements."),
+        ("fa-chart-pie","Insightful Reports","Generate daily, weekly, and monthly usage reports."),
+        ("fa-shield-halved","Secure Authentication","Hashed passwords and role-based access control."),
+        ("fa-mobile-screen","Fully Responsive","A seamless experience across every device.")
+      ] %}
+      {% for icon, title, desc in features %}
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 80 }}">
+        <div class="feature-card glass">
+          <div class="feature-icon"><i class="fa-solid {{ icon }}"></i></div>
+          <h5 class="fw-bold">{{ title }}</h5>
+          <p class="text-secondary mb-0">{{ desc }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why" class="py-5 mt-5">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="glass p-4">
+          <div class="row g-3 text-center">
+            <div class="col-6"><div class="p-3"><i class="fa-solid fa-bolt fa-2x mb-2 gradient-text"></i><p class="mb-0 fw-semibold">Instant Booking</p></div></div>
+            <div class="col-6"><div class="p-3"><i class="fa-solid fa-lock fa-2x mb-2 gradient-text"></i><p class="mb-0 fw-semibold">Secure Data</p></div></div>
+            <div class="col-6"><div class="p-3"><i class="fa-solid fa-headset fa-2x mb-2 gradient-text"></i><p class="mb-0 fw-semibold">24/7 Support</p></div></div>
+            <div class="col-6"><div class="p-3"><i class="fa-solid fa-gauge-high fa-2x mb-2 gradient-text"></i><p class="mb-0 fw-semibold">High Performance</p></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <h2 class="fw-bold mb-3">Why Choose <span class="gradient-text">SmartLab?</span></h2>
+        <p class="text-secondary mb-4">We built SmartLab to remove the friction from lab scheduling — no more spreadsheets, no more double bookings, no more guesswork.</p>
+        <div class="mb-3">
+          <div class="d-flex justify-content-between"><span>Booking Accuracy</span><span>98%</span></div>
+          <div class="progress-modern"><div class="bar" style="width:98%"></div></div>
+        </div>
+        <div class="mb-3">
+          <div class="d-flex justify-content-between"><span>Student Satisfaction</span><span>95%</span></div>
+          <div class="progress-modern"><div class="bar" style="width:95%"></div></div>
+        </div>
+        <div>
+          <div class="d-flex justify-content-between"><span>Admin Efficiency</span><span>92%</span></div>
+          <div class="progress-modern"><div class="bar" style="width:92%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="py-5 mt-5">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <h2 class="fw-bold">What People <span class="gradient-text">Say</span></h2>
+    </div>
+    <div class="row g-4">
+      {% set testimonials = [
+        ("Aarav Sharma","CS Student","SmartLab made booking the 3D printer effortless — no more waiting in line."),
+        ("Dr. Neha Verma","Lab Administrator","Managing resources and approvals has never been this organized."),
+        ("Priya Patel","ECE Student","I love the real-time notifications, I never miss my slot anymore.")
+      ] %}
+      {% for name, role, quote in testimonials %}
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 100 }}">
+        <div class="testimonial-card glass">
+          <i class="fa-solid fa-quote-left gradient-text fa-2x mb-3"></i>
+          <p class="text-secondary">{{ quote }}</p>
+          <div class="d-flex align-items-center mt-3">
+            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3" style="width:45px;height:45px;font-weight:700;">{{ name[0] }}</div>
+            <div><strong>{{ name }}</strong><br><small class="text-muted">{{ role }}</small></div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-5 mt-5">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6" data-aos="fade-right">
+        <h2 class="fw-bold mb-3">Get In <span class="gradient-text">Touch</span></h2>
+        <p class="text-secondary">Have questions about SmartLab? Send us a message and we'll respond shortly.</p>
+        <div class="mt-4">
+          <p><i class="fa-solid fa-envelope gradient-text me-2"></i>support@smartlab.edu</p>
+          <p><i class="fa-solid fa-phone gradient-text me-2"></i>+91 98765 43210</p>
+          <p><i class="fa-solid fa-location-dot gradient-text me-2"></i>Pune, Maharashtra, India</p>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <form class="glass p-4" method="POST" action="{{ url_for('contact') }}">
+          <div class="mb-3"><input class="form-control" placeholder="Your Name" required></div>
+          <div class="mb-3"><input type="email" class="form-control" placeholder="Your Email" required></div>
+          <div class="mb-3"><textarea class="form-control" rows="4" placeholder="Your Message" required></textarea></div>
+          <button class="btn-gradient w-100" type="submit">Send Message <i class="fa-solid fa-paper-plane ms-2"></i></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h5 class="text-white"><i class="fa-solid fa-flask me-2"></i>SmartLab</h5>
+        <p class="mt-3">Modernizing lab resource management for educational institutions.</p>
+      </div>
+      <div class="col-md-4">
+        <h6 class="text-white mb-3">Quick Links</h6>
+        <p><a href="#about">About</a></p>
+        <p><a href="#features">Features</a></p>
+        <p><a href="{{ url_for('login') }}">Login</a></p>
+      </div>
+      <div class="col-md-4">
+        <h6 class="text-white mb-3">Follow Us</h6>
+        <div class="d-flex gap-3 fs-5">
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+    <hr class="border-secondary mt-4">
+    <p class="text-center mb-0 small">&copy; 2026 SmartLab Resource &amp; Slot Booking System. All rights reserved.</p>
+  </div>
+</footer>
+
+{% endblock %}

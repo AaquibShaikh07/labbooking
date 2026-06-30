@@ -1,0 +1,45 @@
+{% extends "admin_base.html" %}
+{% set active = 'resources' %}
+{% block dashcontent %}
+<h3 class="fw-bold mb-4">{{ 'Edit Resource' if resource else 'Add Resource' }}</h3>
+<div class="glass p-4" style="max-width:680px;" data-aos="fade-up">
+  <form method="POST" enctype="multipart/form-data">
+    <div class="mb-3">
+      <label class="form-label">Resource Name</label>
+      <input type="text" name="resource_name" class="form-control" value="{{ resource.resource_name if resource else '' }}" required>
+    </div>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Category</label>
+        <select name="category" class="form-select" required>
+          {% for c in categories %}
+          <option value="{{ c }}" {{ 'selected' if resource and resource.category == c }}>{{ c }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Quantity</label>
+        <input type="number" min="0" name="quantity" class="form-control" value="{{ resource.quantity if resource else 1 }}" required>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Status</label>
+      <select name="status" class="form-select">
+        {% for s in ['Available','Limited','Unavailable'] %}
+        <option value="{{ s }}" {{ 'selected' if resource and resource.status == s }}>{{ s }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea name="description" rows="3" class="form-control">{{ resource.description if resource else '' }}</textarea>
+    </div>
+    <div class="mb-4">
+      <label class="form-label">Image Upload</label>
+      <input type="file" name="image" class="form-control" accept="image/*">
+    </div>
+    <button class="btn-gradient" type="submit"><i class="fa-solid fa-floppy-disk me-2"></i>{{ 'Update' if resource else 'Add' }} Resource</button>
+    <a href="{{ url_for('admin_resources') }}" class="btn btn-outline-secondary ms-2">Cancel</a>
+  </form>
+</div>
+{% endblock %}

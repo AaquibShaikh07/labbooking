@@ -1,0 +1,90 @@
+{% extends "student_base.html" %}
+{% set active = 'bookings' %}
+{% block dashcontent %}
+<h3 class="fw-bold mb-4">My Bookings</h3>
+
+<div class="glass p-4" data-aos="fade-up">
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead><tr><th>Resource</th><th>Date</th><th>Slot</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for b in bookings %}
+        <tr>
+          <td>{{ b.resource.resource_name }}</td>
+          <td>{{ b.booking_date }}</td>
+          <td>{{ b.slot }}</td>
+          <td><span class="badge-status badge-{{ b.status }}">{{ b.status }}</span></td>
+          <td>
+            {% if b.status in ['Pending', 'Approved'] %}
+            <button class="btn btn-sm btn-outline-secondary me-1" data-bs-toggle="modal" data-bs-target="#reschedule{{ b.id }}">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+            </button>
+            <form method="POST" action="{{ url_for('cancel_booking', booking_id=b.id) }}" class="d-inline cancel-form">
+              <button type="button" class="btn btn-sm btn-outline-danger cancel-btn"><i class="fa-solid fa-xmark"></i></button>
+            </form>
+            <button class="btn btn-sm btn-outline-primary" onclick="downloadReceipt({{ b.id }}, '{{ b.resource.resource_name }}', '{{ b.booking_date }}', '{{ b.slot }}', '{{ b.status }}')">
+              <i class="fa-solid fa-receipt"></i>
+            </button>
+            {% else %}
+            <button class="btn btn-sm btn-outline-primary" onclick="downloadReceipt({{ b.id }}, '{{ b.resource.resource_name }}', '{{ b.booking_date }}', '{{ b.slot }}', '{{ b.status }}')">
+              <i class="fa-solid fa-receipt"></i>
+            </button>
+            {% endif %}
+          </td>
+        </tr>
+
+        <div class="modal fade" id="reschedule{{ b.id }}" tabindex="-1">
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <form method="POST" action="{{ url_for('reschedule_booking', booking_id=b.id) }}">
+                <div class="modal-header"><h5 class="modal-title">Reschedule Booking</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                  <div class="mb-3">
+                    <label class="form-label">New Date</label>
+                    <input type="date" name="booking_date" class="form-control" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">New Slot</label>
+                    <select name="slot" class="form-select" required>
+                      {% for s in ["09:00 AM","10:00 AM","11:00 AM","02:00 PM","03:00 PM"] %}
+                      <option value="{{ s }}">{{ s }}</option>
+                      {% endfor %}
+                    </select>
+                  </div>
+                </div>
+                <div class="modal-footer">
+                  <button type="submit" class="btn-gradient">Reschedule</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+        {% else %}
+        <tr><td colspan="5" class="text-center text-muted py-4">No bookings found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.querySelectorAll('.cancel-btn').forEach(btn => {
+  btn.addEventListener('click', function(){
+    const form = this.closest('form');
+    confirmAction('This will cancel your booking.', () => form.submit());
+  });
+});
+function downloadReceipt(id, resource, date, slot, status){
+  const content = `SMARTLAB BOOKING RECEIPT\n------------------------\nBooking ID: ${id}\nResource: ${resource}\nDate: ${date}\nSlot: ${slot}\nStatus: ${status}\n------------------------\nThank you for using SmartLab.`;
+  const blob = new Blob([content], {type:'text/plain'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `booking_receipt_${id}.txt`;
+  a.click();
+}
+</script>
+{% endblock %}

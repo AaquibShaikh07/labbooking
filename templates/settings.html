@@ -1,0 +1,44 @@
+{% if current_user.__class__.__name__ == 'Admin' %}
+{% extends "admin_base.html" %}
+{% else %}
+{% extends "student_base.html" %}
+{% endif %}
+{% set active = 'settings' %}
+{% block dashcontent %}
+<h3 class="fw-bold mb-4">Settings</h3>
+<div class="row g-4">
+  <div class="col-lg-6" data-aos="fade-up">
+    <div class="glass p-4">
+      <h6 class="fw-bold mb-3"><i class="fa-solid fa-palette me-2"></i>Appearance</h6>
+      <div class="d-flex justify-content-between align-items-center">
+        <span>Dark Mode</span>
+        <div id="themeToggle" class="theme-toggle"><i class="fa-solid fa-moon"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+    <div class="glass p-4">
+      <h6 class="fw-bold mb-3"><i class="fa-solid fa-bell me-2"></i>Notification Preferences</h6>
+      <div class="form-check form-switch mb-2">
+        <input class="form-check-input" type="checkbox" checked>
+        <label class="form-check-label">Booking Approvals</label>
+      </div>
+      <div class="form-check form-switch mb-2">
+        <input class="form-check-input" type="checkbox" checked>
+        <label class="form-check-label">Booking Reminders</label>
+      </div>
+      <div class="form-check form-switch">
+        <input class="form-check-input" type="checkbox" checked>
+        <label class="form-check-label">Admin Announcements</label>
+      </div>
+    </div>
+  </div>
+  <div class="col-12" data-aos="fade-up" data-aos-delay="200">
+    <div class="glass p-4">
+      <h6 class="fw-bold mb-3"><i class="fa-solid fa-shield me-2"></i>Account</h6>
+      <p class="text-muted small mb-3">Logged in as <strong>{{ current_user.name }}</strong> ({{ current_user.email }})</p>
+      <a href="{{ url_for('logout') }}" class="btn btn-outline-danger btn-sm"><i class="fa-solid fa-right-from-bracket me-1"></i>Logout</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

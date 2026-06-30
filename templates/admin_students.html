@@ -1,0 +1,49 @@
+{% extends "admin_base.html" %}
+{% set active = 'students' %}
+{% block dashcontent %}
+<h3 class="fw-bold mb-4">Students</h3>
+
+<form class="glass p-3 mb-4 d-flex gap-2" method="GET">
+  <input type="text" name="q" value="{{ search }}" class="form-control" placeholder="Search by name or email..." style="max-width:300px;">
+  <button class="btn-gradient"><i class="fa-solid fa-magnifying-glass me-1"></i>Search</button>
+</form>
+
+<div class="glass p-4" data-aos="fade-up">
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Phone</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for s in students %}
+        <tr>
+          <td>{{ s.name }}</td>
+          <td>{{ s.email }}</td>
+          <td>{{ s.department or '-' }}</td>
+          <td>{{ s.phone or '-' }}</td>
+          <td>{% if s.is_blocked %}<span class="badge bg-danger">Blocked</span>{% else %}<span class="badge bg-success">Active</span>{% endif %}</td>
+          <td>
+            <form method="POST" action="{{ url_for('block_student', student_id=s.id) }}" class="d-inline">
+              <button class="btn btn-sm btn-outline-warning" type="submit">{{ 'Unblock' if s.is_blocked else 'Block' }}</button>
+            </form>
+            <form method="POST" action="{{ url_for('delete_student', student_id=s.id) }}" class="d-inline delete-form">
+              <button type="button" class="btn btn-sm btn-outline-danger delete-btn"><i class="fa-solid fa-trash"></i></button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center text-muted py-4">No students found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.querySelectorAll('.delete-btn').forEach(btn => {
+  btn.addEventListener('click', function(){
+    const form = this.closest('form');
+    confirmAction('This will permanently delete the student account.', () => form.submit());
+  });
+});
+</script>
+{% endblock %}

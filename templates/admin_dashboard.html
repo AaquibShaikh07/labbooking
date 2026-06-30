@@ -1,0 +1,89 @@
+{% extends "admin_base.html" %}
+{% set active = 'dashboard' %}
+{% block dashcontent %}
+<h3 class="fw-bold mb-1">Admin Overview</h3>
+<p class="text-secondary mb-4">Monitor lab usage and manage resources at a glance.</p>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-6 col-xl-3" data-aos="fade-up">
+    <div class="dash-card c1"><i class="fa-solid fa-users fa-lg mb-2"></i><h2 class="fw-bold mb-0">{{ total_students }}</h2><small>Total Students</small></div>
+  </div>
+  <div class="col-md-6 col-xl-3" data-aos="fade-up" data-aos-delay="100">
+    <div class="dash-card c2"><i class="fa-solid fa-boxes-stacked fa-lg mb-2"></i><h2 class="fw-bold mb-0">{{ total_resources }}</h2><small>Total Resources</small></div>
+  </div>
+  <div class="col-md-6 col-xl-3" data-aos="fade-up" data-aos-delay="200">
+    <div class="dash-card c3"><i class="fa-solid fa-list-check fa-lg mb-2"></i><h2 class="fw-bold mb-0">{{ total_bookings }}</h2><small>Total Bookings</small></div>
+  </div>
+  <div class="col-md-6 col-xl-3" data-aos="fade-up" data-aos-delay="300">
+    <div class="dash-card c4"><i class="fa-solid fa-calendar-day fa-lg mb-2"></i><h2 class="fw-bold mb-0">{{ today_slots }}</h2><small>Today's Slots</small></div>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-4" data-aos="fade-up">
+    <div class="glass p-4 h-100">
+      <h6 class="fw-bold mb-3">Resource Usage</h6>
+      <canvas id="resourceChart" height="200"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+    <div class="glass p-4 h-100">
+      <h6 class="fw-bold mb-3">Daily Bookings</h6>
+      <canvas id="dailyChart" height="200"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+    <div class="glass p-4 h-100">
+      <h6 class="fw-bold mb-3">Monthly Reports</h6>
+      <canvas id="monthlyChart" height="200"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="glass p-4" data-aos="fade-up">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h6 class="fw-bold mb-0">Recent Bookings</h6>
+    <a href="{{ url_for('admin_bookings') }}" class="small">Manage all</a>
+  </div>
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead><tr><th>Student</th><th>Resource</th><th>Date</th><th>Slot</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for b in recent_bookings %}
+        <tr>
+          <td>{{ b.student.name }}</td>
+          <td>{{ b.resource.resource_name }}</td>
+          <td>{{ b.booking_date }}</td>
+          <td>{{ b.slot }}</td>
+          <td><span class="badge-status badge-{{ b.status }}">{{ b.status }}</span></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center text-muted py-4">No bookings yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+new Chart(document.getElementById('resourceChart'), {
+  type: 'pie',
+  data: { labels: {{ cat_labels|tojson }}, datasets: [{ data: {{ cat_counts|tojson }},
+    backgroundColor: ['#6c5ce7','#00cec9','#fd79a8','#fdcb6e','#0984e3','#00b894','#e17055','#636e72'] }] },
+  options: { plugins: { legend: { position: 'bottom' } } }
+});
+new Chart(document.getElementById('dailyChart'), {
+  type: 'bar',
+  data: { labels: {{ daily_labels|tojson }}, datasets: [{ label:'Bookings', data: {{ daily_counts|tojson }}, backgroundColor:'#00cec9', borderRadius:8 }] },
+  options: { plugins: { legend: { display:false } }, scales: { y: { beginAtZero:true, ticks:{precision:0} } } }
+});
+new Chart(document.getElementById('monthlyChart'), {
+  type: 'line',
+  data: { labels: {{ monthly_labels|tojson }}, datasets: [{ label:'Bookings', data: {{ monthly_counts|tojson }},
+    borderColor:'#fd79a8', backgroundColor:'rgba(253,121,168,.15)', fill:true, tension:.4 }] },
+  options: { plugins: { legend: { display:false } }, scales: { y: { beginAtZero:true, ticks:{precision:0} } } }
+});
+</script>
+{% endblock %}

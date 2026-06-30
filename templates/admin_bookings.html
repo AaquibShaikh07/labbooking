@@ -1,0 +1,52 @@
+{% extends "admin_base.html" %}
+{% set active = 'bookings' %}
+{% block dashcontent %}
+<h3 class="fw-bold mb-4">Bookings</h3>
+
+<form class="glass p-3 mb-4 d-flex gap-2" method="GET">
+  <select name="status" class="form-select" style="max-width:220px;">
+    <option value="">All Statuses</option>
+    {% for s in statuses %}
+    <option value="{{ s }}" {{ 'selected' if s == status }}>{{ s }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn-gradient">Filter</button>
+</form>
+
+<div class="glass p-4" data-aos="fade-up">
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead><tr><th>Student</th><th>Resource</th><th>Date</th><th>Slot</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for b in bookings %}
+        <tr>
+          <td>{{ b.student.name }}</td>
+          <td>{{ b.resource.resource_name }}</td>
+          <td>{{ b.booking_date }}</td>
+          <td>{{ b.slot }}</td>
+          <td><span class="badge-status badge-{{ b.status }}">{{ b.status }}</span></td>
+          <td>
+            {% if b.status == 'Pending' %}
+            <form method="POST" action="{{ url_for('update_booking_status', booking_id=b.id, action='approve') }}" class="d-inline">
+              <button class="btn btn-sm btn-outline-success" title="Approve"><i class="fa-solid fa-check"></i></button>
+            </form>
+            <form method="POST" action="{{ url_for('update_booking_status', booking_id=b.id, action='reject') }}" class="d-inline">
+              <button class="btn btn-sm btn-outline-danger" title="Reject"><i class="fa-solid fa-xmark"></i></button>
+            </form>
+            {% elif b.status == 'Approved' %}
+            <form method="POST" action="{{ url_for('update_booking_status', booking_id=b.id, action='complete') }}" class="d-inline">
+              <button class="btn btn-sm btn-outline-primary" title="Mark Completed"><i class="fa-solid fa-flag-checkered"></i></button>
+            </form>
+            {% else %}
+            <span class="text-muted small">No actions</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center text-muted py-4">No bookings found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

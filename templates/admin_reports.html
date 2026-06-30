@@ -1,0 +1,49 @@
+{% extends "admin_base.html" %}
+{% set active = 'reports' %}
+{% block dashcontent %}
+<h3 class="fw-bold mb-4">Reports</h3>
+
+<div class="glass p-3 mb-4 d-flex flex-wrap gap-2 align-items-center">
+  <div class="btn-group">
+    <a href="{{ url_for('admin_reports', period='daily') }}" class="btn btn-sm {{ 'btn-gradient' if period=='daily' else 'btn-outline-gradient' }}">Daily</a>
+    <a href="{{ url_for('admin_reports', period='weekly') }}" class="btn btn-sm {{ 'btn-gradient' if period=='weekly' else 'btn-outline-gradient' }}">Weekly</a>
+    <a href="{{ url_for('admin_reports', period='monthly') }}" class="btn btn-sm {{ 'btn-gradient' if period=='monthly' else 'btn-outline-gradient' }}">Monthly</a>
+  </div>
+  <div class="ms-auto d-flex gap-2">
+    <a href="{{ url_for('export_report', fmt='csv', period=period) }}" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-file-csv me-1"></i>CSV</a>
+    <a href="{{ url_for('export_report', fmt='excel', period=period) }}" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-file-excel me-1"></i>Excel</a>
+    <a href="{{ url_for('export_report', fmt='pdf', period=period) }}" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-file-pdf me-1"></i>PDF</a>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  {% for status, count in status_counts.items() %}
+  <div class="col-md-6 col-xl-3" data-aos="fade-up">
+    <div class="glass p-3 text-center">
+      <h3 class="fw-bold mb-0">{{ count }}</h3>
+      <span class="badge-status badge-{{ status }}">{{ status }}</span>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="glass p-4" data-aos="fade-up">
+  <h6 class="fw-bold mb-3">Bookings from {{ start }} to {{ today }}</h6>
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead><tr><th>ID</th><th>Student</th><th>Resource</th><th>Date</th><th>Slot</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for b in bookings %}
+        <tr>
+          <td>#{{ b.id }}</td><td>{{ b.student.name }}</td><td>{{ b.resource.resource_name }}</td>
+          <td>{{ b.booking_date }}</td><td>{{ b.slot }}</td>
+          <td><span class="badge-status badge-{{ b.status }}">{{ b.status }}</span></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center text-muted py-4">No data for this period.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

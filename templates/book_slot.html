@@ -1,0 +1,36 @@
+{% extends "student_base.html" %}
+{% set active = 'book' %}
+{% block dashcontent %}
+<h3 class="fw-bold mb-1">Book a Slot</h3>
+<p class="text-secondary mb-4">Maximum 3 active bookings allowed at a time. No double bookings.</p>
+
+<div class="glass p-4" data-aos="fade-up" style="max-width:700px;">
+  <form method="POST">
+    <div class="mb-3">
+      <label class="form-label">Select Resource</label>
+      <select name="resource_id" class="form-select" required>
+        <option value="" disabled selected>Choose a resource</option>
+        {% for r in resources %}
+        <option value="{{ r.id }}">{{ r.resource_name }} ({{ r.category }}) — {{ r.status }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Booking Date</label>
+      <input type="date" name="booking_date" class="form-control" min="{{ today }}" required>
+    </div>
+    <div class="mb-4">
+      <label class="form-label">Time Slot</label>
+      <div class="row g-2">
+        {% for slot in time_slots %}
+        <div class="col-4">
+          <input type="radio" class="btn-check" name="slot" id="slot{{ loop.index }}" value="{{ slot }}" required>
+          <label class="btn btn-outline-gradient w-100" for="slot{{ loop.index }}"><i class="fa-regular fa-clock me-1"></i>{{ slot }}</label>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    <button class="btn-gradient w-100" type="submit"><i class="fa-solid fa-calendar-check me-2"></i>Confirm Booking</button>
+  </form>
+</div>
+{% endblock %}

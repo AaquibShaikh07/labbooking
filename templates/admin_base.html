@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dash-wrapper">
+  <aside class="sidebar">
+    <div class="brand"><i class="fa-solid fa-flask me-2"></i>SmartLab Admin</div>
+    <nav class="mt-2">
+      <a class="side-link {{ 'active' if active=='dashboard' }}" href="{{ url_for('admin_dashboard') }}"><i class="fa-solid fa-gauge-high"></i>Dashboard</a>
+      <a class="side-link {{ 'active' if active=='students' }}" href="{{ url_for('admin_students') }}"><i class="fa-solid fa-users"></i>Students</a>
+      <a class="side-link {{ 'active' if active=='resources' }}" href="{{ url_for('admin_resources') }}"><i class="fa-solid fa-boxes-stacked"></i>Resources</a>
+      <a class="side-link {{ 'active' if active=='slots' }}" href="{{ url_for('slot_management') }}"><i class="fa-solid fa-calendar-days"></i>Slot Management</a>
+      <a class="side-link {{ 'active' if active=='bookings' }}" href="{{ url_for('admin_bookings') }}"><i class="fa-solid fa-list-check"></i>Bookings</a>
+      <a class="side-link {{ 'active' if active=='reports' }}" href="{{ url_for('admin_reports') }}"><i class="fa-solid fa-chart-line"></i>Reports</a>
+      <a class="side-link {{ 'active' if active=='notifications' }}" href="{{ url_for('admin_notifications') }}"><i class="fa-solid fa-bell"></i>Notifications</a>
+      <a class="side-link {{ 'active' if active=='logs' }}" href="{{ url_for('admin_logs') }}"><i class="fa-solid fa-clock-rotate-left"></i>Logs</a>
+      <a class="side-link {{ 'active' if active=='settings' }}" href="{{ url_for('admin_settings') }}"><i class="fa-solid fa-gear"></i>Settings</a>
+      <a class="side-link" href="{{ url_for('logout') }}"><i class="fa-solid fa-right-from-bracket"></i>Logout</a>
+    </nav>
+  </aside>
+
+  <div class="main-content">
+    <div class="topbar">
+      <div class="d-flex align-items-center gap-3">
+        <button id="sidebarToggle" class="btn btn-sm d-lg-none"><i class="fa-solid fa-bars"></i></button>
+        <div class="position-relative">
+          <input id="globalSearchInput" class="form-control" style="width:280px;" placeholder="Search students, bookings, resources...">
+          <div id="globalSearchResults" class="glass d-none" style="position:absolute;top:110%;left:0;width:100%;z-index:200;max-height:260px;overflow:auto;"></div>
+        </div>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <div id="themeToggle" class="theme-toggle"><i class="fa-solid fa-moon"></i></div>
+        <a href="{{ url_for('admin_notifications') }}" class="notif-bell text-dark fs-5"><i class="fa-solid fa-bell"></i></a>
+        <div class="dropdown">
+          <a class="d-flex align-items-center gap-2 text-decoration-none text-dark" data-bs-toggle="dropdown" href="#">
+            <img src="https://api.dicebear.com/7.x/initials/svg?seed={{ current_user.name }}" class="rounded-circle" width="38" height="38">
+            <span class="d-none d-md-inline fw-semibold">{{ current_user.name }}</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="{{ url_for('admin_settings') }}"><i class="fa-solid fa-gear me-2"></i>Settings</a></li>
+            <li><a class="dropdown-item" href="{{ url_for('logout') }}"><i class="fa-solid fa-right-from-bracket me-2"></i>Logout</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-4">
+      {% block dashcontent %}{% endblock %}
+    </div>
+  </div>
+</div>
+{% endblock %}

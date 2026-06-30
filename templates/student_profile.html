@@ -1,0 +1,55 @@
+{% extends "student_base.html" %}
+{% set active = 'profile' %}
+{% block dashcontent %}
+<h3 class="fw-bold mb-4">My Profile</h3>
+<div class="row g-4">
+  <div class="col-lg-4" data-aos="fade-right">
+    <div class="glass p-4 text-center">
+      <img src="{{ url_for('static', filename='uploads/' + current_user.profile_image) if current_user.profile_image != 'default_avatar.png' else 'https://api.dicebear.com/7.x/initials/svg?seed=' + current_user.name }}"
+           class="rounded-circle mb-3" width="120" height="120" style="object-fit:cover;border:4px solid var(--primary);">
+      <h5 class="fw-bold mb-0">{{ current_user.name }}</h5>
+      <p class="text-muted small">{{ current_user.email }}</p>
+      <p class="text-muted small mb-0"><i class="fa-solid fa-building me-1"></i>{{ current_user.department or 'No department set' }}</p>
+    </div>
+  </div>
+  <div class="col-lg-8" data-aos="fade-left">
+    <div class="glass p-4">
+      <form method="POST" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label class="form-label">Profile Image</label>
+          <input type="file" name="profile_image" class="form-control" accept="image/*">
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" name="name" class="form-control" value="{{ current_user.name }}">
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" value="{{ current_user.email }}" disabled>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Department</label>
+            <input type="text" name="department" class="form-control" value="{{ current_user.department or '' }}">
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Roll Number</label>
+            <input type="text" name="roll_number" class="form-control" value="{{ current_user.roll_number or '' }}">
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Phone</label>
+          <input type="text" name="phone" class="form-control" value="{{ current_user.phone or '' }}">
+        </div>
+        <div class="mb-4">
+          <label class="form-label">New Password <small class="text-muted">(leave blank to keep current)</small></label>
+          <input type="password" name="password" class="form-control">
+        </div>
+        <button class="btn-gradient" type="submit"><i class="fa-solid fa-floppy-disk me-2"></i>Save Changes</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

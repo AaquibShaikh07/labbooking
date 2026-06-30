@@ -1,0 +1,64 @@
+{% extends "admin_base.html" %}
+{% set active = 'resources' %}
+{% block dashcontent %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h3 class="fw-bold mb-0">Resources</h3>
+  <a href="{{ url_for('add_resource') }}" class="btn-gradient"><i class="fa-solid fa-plus me-2"></i>Add Resource</a>
+</div>
+
+<form class="glass p-3 mb-4 d-flex flex-wrap gap-2" method="GET">
+  <input type="text" name="q" value="{{ search }}" class="form-control" placeholder="Search resources..." style="max-width:240px;">
+  <select name="category" class="form-select" style="max-width:220px;">
+    <option value="">All Categories</option>
+    {% for c in categories %}
+    <option value="{{ c }}" {{ 'selected' if c == category }}>{{ c }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn-gradient"><i class="fa-solid fa-magnifying-glass me-1"></i>Filter</button>
+</form>
+
+<div class="row g-4">
+  {% for r in resources %}
+  <div class="col-md-6 col-xl-3" data-aos="fade-up">
+    <div class="glass p-3 h-100">
+      <img src="{{ url_for('static', filename='uploads/' + r.image) if r.image != 'default_resource.png' else 'https://api.dicebear.com/7.x/shapes/svg?seed=' + r.resource_name }}"
+           class="rounded-3 mb-3 w-100" style="height:130px;object-fit:cover;">
+      <h6 class="fw-bold mb-1">{{ r.resource_name }}</h6>
+      <p class="small text-muted mb-1">{{ r.category }} · Qty {{ r.quantity }}</p>
+      <span class="badge-status badge-{{ 'Approved' if r.status=='Available' else ('Pending' if r.status=='Limited' else 'Rejected') }} mb-2 d-inline-block">{{ r.status }}</span>
+      <div class="d-flex gap-2 mt-2">
+        <a href="{{ url_for('edit_resource', resource_id=r.id) }}" class="btn btn-sm btn-outline-gradient flex-grow-1"><i class="fa-solid fa-pen"></i> Edit</a>
+        <form method="POST" action="{{ url_for('delete_resource', resource_id=r.id) }}" class="delete-form">
+          <button type="button" class="btn btn-sm btn-outline-danger delete-btn"><i class="fa-solid fa-trash"></i></button>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="col-12 text-center text-muted py-5">No resources found.</div>
+  {% endfor %}
+</div>
+
+{% if pagination and pagination.pages > 1 %}
+<nav class="mt-4">
+  <ul class="pagination justify-content-center">
+    {% for p in pagination.iter_pages() %}
+      {% if p %}
+      <li class="page-item {{ 'active' if p == pagination.page }}">
+        <a class="page-link" href="{{ url_for('admin_resources', page=p, q=search, category=category) }}">{{ p }}</a>
+      </li>
+      {% else %}<li class="page-item disabled"><span class="page-link">…</span></li>{% endif %}
+    {% endfor %}
+  </ul>
+</nav>
+{% endif %}
+{% endblock %}
+{% block extra_js %}
+<script>
+document.querySelectorAll('.delete-btn').forEach(btn => {
+  btn.addEventListener('click', function(){
+    confirmAction('This will permanently delete the resource.', () => this.closest('form').submit());
+  });
+});
+</script>
+{% endblock %}

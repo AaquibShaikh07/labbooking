@@ -1,0 +1,58 @@
+{% extends "student_base.html" %}
+{% set active = 'resources' %}
+{% block dashcontent %}
+<h3 class="fw-bold mb-4">Lab Resources</h3>
+
+<form class="glass p-3 mb-4 d-flex flex-wrap gap-2" method="GET">
+  <input type="text" name="q" value="{{ search }}" class="form-control" placeholder="Search resources..." style="max-width:260px;">
+  <select name="category" class="form-select" style="max-width:220px;">
+    <option value="">All Categories</option>
+    {% for c in categories %}
+    <option value="{{ c }}" {{ 'selected' if c == category }}>{{ c }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn-gradient"><i class="fa-solid fa-magnifying-glass me-1"></i>Filter</button>
+  <a href="{{ url_for('student_resources') }}" class="btn-outline-gradient">Reset</a>
+</form>
+
+<div class="row g-4">
+  {% for r in resources %}
+  <div class="col-md-6 col-xl-3" data-aos="fade-up">
+    <div class="glass p-3 h-100">
+      <img src="{{ url_for('static', filename='uploads/' + r.image) if r.image != 'default_resource.png' else 'https://api.dicebear.com/7.x/shapes/svg?seed=' + r.resource_name }}"
+           class="rounded-3 mb-3 w-100" style="height:140px;object-fit:cover;">
+      <div class="d-flex justify-content-between align-items-start">
+        <h6 class="fw-bold mb-1">{{ r.resource_name }}</h6>
+        {% if r.status == 'Available' %}<span class="status-dot green"></span>
+        {% elif r.status == 'Limited' %}<span class="status-dot yellow"></span>
+        {% else %}<span class="status-dot red"></span>{% endif %}
+      </div>
+      <p class="small text-muted mb-1">{{ r.category }}</p>
+      <p class="small text-secondary">{{ r.description[:70] }}{% if r.description and r.description|length > 70 %}...{% endif %}</p>
+      <div class="d-flex justify-content-between align-items-center">
+        <small class="text-muted">Qty: {{ r.quantity }}</small>
+        <a href="{{ url_for('book_slot') }}" class="btn btn-sm btn-gradient">Book</a>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="col-12 text-center text-muted py-5">No resources found.</div>
+  {% endfor %}
+</div>
+
+{% if pagination and pagination.pages > 1 %}
+<nav class="mt-4">
+  <ul class="pagination justify-content-center">
+    {% for p in pagination.iter_pages() %}
+      {% if p %}
+      <li class="page-item {{ 'active' if p == pagination.page }}">
+        <a class="page-link" href="{{ url_for('student_resources', page=p, q=search, category=category) }}">{{ p }}</a>
+      </li>
+      {% else %}
+      <li class="page-item disabled"><span class="page-link">…</span></li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</nav>
+{% endif %}
+{% endblock %}

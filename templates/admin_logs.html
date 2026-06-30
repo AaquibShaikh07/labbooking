@@ -1,0 +1,25 @@
+{% extends "admin_base.html" %}
+{% set active = 'logs' %}
+{% block dashcontent %}
+<h3 class="fw-bold mb-4">Activity Logs</h3>
+<div class="glass p-4" data-aos="fade-up">
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead><tr><th>Timestamp</th><th>Student</th><th>Resource</th><th>Action</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for l in logs %}
+        <tr>
+          <td>{{ l.created_at.strftime('%d %b %Y, %I:%M %p') }}</td>
+          <td>{{ l.student.name }}</td>
+          <td>{{ l.resource.resource_name }}</td>
+          <td>Booking #{{ l.id }} for {{ l.booking_date }} ({{ l.slot }})</td>
+          <td><span class="badge-status badge-{{ l.status }}">{{ l.status }}</span></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center text-muted py-4">No logs available.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

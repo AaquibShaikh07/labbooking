@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Login - SmartLab{% endblock %}
+{% block content %}
+<div class="auth-wrapper">
+  <div class="auth-card glass" data-aos="zoom-in">
+    <div class="text-center mb-4">
+      <i class="fa-solid fa-flask gradient-text fa-2x mb-2"></i>
+      <h3 class="fw-bold">Welcome Back</h3>
+      <p class="text-secondary">Login to your SmartLab account</p>
+    </div>
+
+    <ul class="nav nav-pills nav-justified mb-4" id="roleTabs">
+      <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#student-pane" type="button">Student</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#admin-pane" type="button">Admin</button></li>
+    </ul>
+
+    <div class="tab-content">
+      <div class="tab-pane fade show active" id="student-pane">
+        <form method="POST">
+          <input type="hidden" name="role" value="student">
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" required>
+          </div>
+          <button class="btn-gradient w-100" type="submit">Login as Student</button>
+        </form>
+      </div>
+      <div class="tab-pane fade" id="admin-pane">
+        <form method="POST">
+          <input type="hidden" name="role" value="admin">
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" required>
+          </div>
+          <button class="btn-gradient w-100" type="submit">Login as Admin</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="text-center mt-3">
+      <a href="{{ url_for('forgot_password') }}" class="small">Forgot Password?</a>
+    </div>
+    <hr>
+    <p class="text-center small mb-1">New student? <a href="{{ url_for('register_student') }}">Register here</a></p>
+    <p class="text-center small mb-0">Admin signup? <a href="{{ url_for('register_admin') }}">Register here</a></p>
+    <p class="text-center mt-3"><a href="{{ url_for('index') }}"><i class="fa-solid fa-arrow-left me-1"></i>Back to home</a></p>
+  </div>
+</div>
+{% endblock %}

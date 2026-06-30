@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Admin Registration - SmartLab{% endblock %}
+{% block content %}
+<div class="auth-wrapper">
+  <div class="auth-card glass" data-aos="zoom-in">
+    <div class="text-center mb-4">
+      <i class="fa-solid fa-user-shield gradient-text fa-2x mb-2"></i>
+      <h3 class="fw-bold">Admin Registration</h3>
+      <p class="text-secondary">Create an administrator account</p>
+    </div>
+    <form method="POST">
+      <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <input type="text" name="name" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" name="password" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Confirm Password</label>
+        <input type="password" name="confirm_password" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Admin Invite Code</label>
+        <input type="text" name="invite_code" class="form-control" placeholder="Enter invite code" required>
+        <small class="text-muted">Demo invite code: <code>LAB-ADMIN-2024</code></small>
+      </div>
+      <button class="btn-gradient w-100" type="submit">Register as Admin</button>
+    </form>
+    <p class="text-center small mt-3 mb-0">Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+    <p class="text-center mt-2"><a href="{{ url_for('index') }}"><i class="fa-solid fa-arrow-left me-1"></i>Back to home</a></p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% if current_user.__class__.__name__ == 'Admin' %}
+{% extends "admin_base.html" %}
+{% else %}
+{% extends "student_base.html" %}
+{% endif %}
+{% set active = 'notifications' %}
+{% block dashcontent %}
+<h3 class="fw-bold mb-4">Notifications</h3>
+<div class="glass p-4" data-aos="fade-up">
+  {% for n in notifications %}
+  <div class="d-flex align-items-start gap-3 py-3 {{ 'border-bottom' if not loop.last }}">
+    <div class="feature-icon" style="width:42px;height:42px;font-size:16px;flex-shrink:0;">
+      <i class="fa-solid fa-bell"></i>
+    </div>
+    <div class="flex-grow-1">
+      <p class="mb-1">{{ n.message }}</p>
+      <small class="text-muted">{{ n.created_at.strftime('%d %b %Y, %I:%M %p') }}</small>
+    </div>
+    {% if n.status == 'Unread' %}<span class="badge bg-danger align-self-center">New</span>{% endif %}
+  </div>
+  {% else %}
+  <p class="text-center text-muted py-4 mb-0">No notifications yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

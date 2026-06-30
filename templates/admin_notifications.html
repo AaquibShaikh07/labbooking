@@ -1,0 +1,42 @@
+{% extends "admin_base.html" %}
+{% set active = 'notifications' %}
+{% block dashcontent %}
+<h3 class="fw-bold mb-4">Notifications</h3>
+
+<div class="row g-4">
+  <div class="col-lg-5" data-aos="fade-right">
+    <div class="glass p-4">
+      <h6 class="fw-bold mb-3">Send Announcement</h6>
+      <form method="POST">
+        <div class="mb-3">
+          <label class="form-label">Target</label>
+          <select name="target" class="form-select">
+            <option value="all">All Students</option>
+            {% for s in students %}
+            <option value="{{ s.id }}">{{ s.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Message</label>
+          <textarea name="message" rows="4" class="form-control" required></textarea>
+        </div>
+        <button class="btn-gradient w-100" type="submit"><i class="fa-solid fa-paper-plane me-2"></i>Send</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-7" data-aos="fade-left">
+    <div class="glass p-4">
+      <h6 class="fw-bold mb-3">Recent Notifications</h6>
+      {% for n in notifications %}
+      <div class="d-flex justify-content-between py-2 border-bottom">
+        <span class="small">{{ n.message }}</span>
+        <small class="text-muted">{{ n.created_at.strftime('%d %b, %I:%M %p') }}</small>
+      </div>
+      {% else %}
+      <p class="text-muted text-center py-3 mb-0">No notifications sent yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

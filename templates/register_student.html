@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Student Registration - SmartLab{% endblock %}
+{% block content %}
+<div class="auth-wrapper">
+  <div class="auth-card glass" data-aos="zoom-in">
+    <div class="text-center mb-4">
+      <i class="fa-solid fa-user-graduate gradient-text fa-2x mb-2"></i>
+      <h3 class="fw-bold">Student Registration</h3>
+      <p class="text-secondary">Create your account to start booking lab slots</p>
+    </div>
+    <form method="POST" id="studentRegForm">
+      <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <input type="text" name="name" class="form-control" required>
+      </div>
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" name="email" class="form-control" required>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Phone</label>
+          <input type="text" name="phone" class="form-control">
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Department</label>
+          <input type="text" name="department" class="form-control" placeholder="e.g. Computer Science">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Roll Number</label>
+          <input type="text" name="roll_number" class="form-control">
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" name="password" id="pw" class="form-control" required>
+        <div class="progress-modern mt-2"><div class="bar" id="pwBar" style="width:0%"></div></div>
+        <small class="text-muted" id="pwHint">Min 8 characters, letters &amp; numbers</small>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Confirm Password</label>
+        <input type="password" name="confirm_password" class="form-control" required>
+      </div>
+      <button class="btn-gradient w-100" type="submit">Register</button>
+    </form>
+    <p class="text-center small mt-3 mb-0">Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+    <p class="text-center mt-2"><a href="{{ url_for('index') }}"><i class="fa-solid fa-arrow-left me-1"></i>Back to home</a></p>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.getElementById('pw').addEventListener('input', function(e){
+  const val = e.target.value;
+  let score = 0;
+  if (val.length >= 8) score += 40;
+  if (/[0-9]/.test(val)) score += 30;
+  if (/[a-zA-Z]/.test(val)) score += 20;
+  if (/[^a-zA-Z0-9]/.test(val)) score += 10;
+  document.getElementById('pwBar').style.width = score + '%';
+});
+</script>
+{% endblock %}

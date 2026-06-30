@@ -1,0 +1,35 @@
+{% extends "admin_base.html" %}
+{% set active = 'slots' %}
+{% block dashcontent %}
+<h3 class="fw-bold mb-4">Slot Management</h3>
+
+<form class="glass p-3 mb-4 d-flex gap-2 align-items-center" method="GET">
+  <label class="fw-semibold">Select Date:</label>
+  <input type="date" name="date" value="{{ selected_date }}" class="form-control" style="max-width:220px;">
+  <button class="btn-gradient">View</button>
+</form>
+
+<div class="row g-3">
+  {% for slot in time_slots %}
+  <div class="col-md-6 col-xl-4" data-aos="fade-up">
+    <div class="glass p-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h6 class="fw-bold mb-0"><i class="fa-regular fa-clock me-2"></i>{{ slot }}</h6>
+        <span class="badge {{ 'bg-success' if not grid[slot] else 'bg-warning text-dark' }}">{{ grid[slot]|length }} booked</span>
+      </div>
+      {% for b in grid[slot] %}
+      <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+        <div>
+          <strong class="small">{{ b.student.name }}</strong><br>
+          <small class="text-muted">{{ b.resource.resource_name }}</small>
+        </div>
+        <span class="badge-status badge-{{ b.status }}">{{ b.status }}</span>
+      </div>
+      {% else %}
+      <p class="text-muted small mb-0 py-2">No bookings for this slot.</p>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
